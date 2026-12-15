@@ -1,0 +1,12 @@
+{
+  "name": "hackathon-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hackathon Hub — платформа для хакатонов",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  }
+}
