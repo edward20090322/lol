@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<title>Hackathon Hub — платформа для хакатонов</title>
+<style>
+:root{--bg:#f6f7fb;--sf:#fff;--tx:#12142a;--mu:#5b6082;--bd:#e2e5f0;--ac:#5b3df5;--ac2:#12b8a6;--ok:#15935a;--er:#d3304a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e1d;--sf:#151831;--tx:#eef0ff;--mu:#9aa0c8;--bd:#252a4d;--ac:#8b73ff;--ac2:#2dd4bf;--ok:#3ddc97;--er:#ff6b81;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0e1d;--sf:#151831;--tx:#eef0ff;--mu:#9aa0c8;--bd:#252a4d;--ac:#8b73ff;--ac2:#2dd4bf;--ok:#3ddc97;--er:#ff6b81;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac);text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--bd)}
+header .w{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font-weight:800;font-size:19px;color:var(--tx)}.logo b{color:var(--ac)}
+nav{display:flex;gap:16px;margin-left:12px}nav a{color:var(--mu);font-size:14px}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:9px 16px;border-radius:10px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.g{border:0;background:none;color:var(--mu)}
+.btn.l{padding:13px 24px;font-size:16px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:grid;place-items:center;font-weight:700;object-fit:cover;overflow:hidden}
+.hero{padding:72px 0 56px;background:radial-gradient(ellipse at 20% 0,color-mix(in srgb,var(--ac) 22%,transparent),transparent 60%),radial-gradient(ellipse at 90% 30%,color-mix(in srgb,var(--ac2) 18%,transparent),transparent 55%)}
+.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em;max-width:760px}
+.hero h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mu);font-size:18px;max-width:560px;margin:0 0 28px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:40px 0}
+h2{font-size:26px;margin:0 0 20px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.card h3{margin:8px 0 6px;font-size:17px}.card p{margin:0;color:var(--mu);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.tag.a{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.meta{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.stat{text-align:center}.stat b{display:block;font-size:34px;color:var(--ac)}.stat span{color:var(--mu);font-size:14px}
+.cat{text-align:center;font-weight:600;cursor:pointer}.cat i{display:block;font-style:normal;font-size:30px}
+.win{display:flex;gap:12px;align-items:center}.win .av{flex:none}.win small{color:var(--mu)}
+.form{max-width:440px;margin:48px auto}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px}
+input,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:0}
+.msg{padding:11px 14px;border-radius:10px;font-size:14px;margin:14px 0;background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.msg.e{background:color-mix(in srgb,var(--er) 14%,transparent);color:var(--er)}.msg.o{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.code{font:700 20px ui-monospace,monospace;letter-spacing:3px}
+.pr{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.pr .av{width:92px;height:92px;font-size:34px}
+.mu{color:var(--mu);font-size:14px}
+footer{border-top:1px solid var(--bd);padding:26px 0;color:var(--mu);font-size:14px;margin-top:30px}
+@media(max-width:700px){nav{display:none}}
+.hk{display:block;color:var(--tx)}.hk:hover{border-color:var(--ac)}.cl{margin:6px 0 0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag.d{background:color-mix(in srgb,var(--mu) 18%,transparent);color:var(--mu)}
+.flt{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px}select{padding:11px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;min-width:0}
+.cover{display:flex;gap:20px;align-items:center;color:#fff;border-radius:18px;padding:36px;margin-bottom:20px}.cover h1{margin:8px 0;font-size:clamp(26px,5vw,40px)}.ci{font-size:64px}
+.dg{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}.bar{height:8px;border-radius:9px;background:var(--bd)}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.card h2{font-size:20px}.card ul{padding-left:20px;margin:0}.card li{margin:6px 0}
+@media(max-width:800px){.dg,.flt{grid-template-columns:1fr}.cover{flex-direction:column;align-items:flex-start;padding:24px}}
+.lbt{width:100%;border-collapse:collapse;min-width:640px}.lbt th,.lbt td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);font-size:14px}.lbt th{color:var(--mu);font-weight:600}
+.dsh{display:grid;grid-template-columns:230px 1fr;gap:24px;padding:24px 0}.side{display:flex;flex-direction:column;gap:4px;margin:0}.side a{padding:10px 12px;border-radius:10px;color:var(--tx);font-size:15px}.side a.on,.side a:hover{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:800px){.dsh{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap}.two{grid-template-columns:1fr!important}}
+/* ===== Design system v2 ===== */
+:root{--r:18px;--ease:cubic-bezier(.2,.7,.2,1);--sh:0 1px 2px rgba(20,24,60,.05),0 10px 28px -14px rgba(20,24,60,.18);--shh:0 2px 4px rgba(20,24,60,.06),0 22px 44px -18px color-mix(in srgb,var(--ac) 55%,transparent);--f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fh:"Space Grotesk","Inter",system-ui,sans-serif}
+body{font-family:var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--ac) 13%,transparent),transparent 62%),radial-gradient(700px 440px at -6% 32%,color-mix(in srgb,var(--ac2) 10%,transparent),transparent 62%)}
+h1,h2,h3,.logo,.stat b{font-family:var(--fh);letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,30px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+section>h2::before{content:"";width:5px;height:1.05em;border-radius:4px;background:linear-gradient(var(--ac),var(--ac2))}
+header{background:color-mix(in srgb,var(--sf) 76%,transparent);backdrop-filter:saturate(1.5) blur(16px);-webkit-backdrop-filter:saturate(1.5) blur(16px)}
+nav a{padding:7px 12px;border-radius:9px;transition:.2s var(--ease)}nav a:hover{background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}
+.btn{transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s,border-color .2s;box-shadow:var(--sh)}
+.btn:hover{transform:translateY(-1px);border-color:var(--ac)}.btn:active{transform:translateY(0) scale(.98)}
+.btn.p{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--ac2)));border:0;box-shadow:0 8px 22px -8px color-mix(in srgb,var(--ac) 70%,transparent)}.btn.p:hover{box-shadow:0 12px 28px -8px color-mix(in srgb,var(--ac) 80%,transparent)}
+.btn.g{box-shadow:none;border-color:transparent}.btn.g:hover{background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.ic{padding:8px 11px}#bg{display:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}
+.card{border-radius:var(--r);box-shadow:var(--sh);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+a.card:hover,.hk:hover{transform:translateY(-4px);box-shadow:var(--shh);border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+.hc{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cv{position:relative;height:112px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px;background:linear-gradient(135deg,hsl(var(--h) 72% 46%),hsl(calc(var(--h) + 55) 78% 34%));color:#fff;overflow:hidden}
+.cv::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,#fff3,transparent 45%),repeating-linear-gradient(135deg,#ffffff0d 0 2px,transparent 2px 14px)}
+.ci2{position:absolute;right:14px;top:6px;font-size:54px;filter:drop-shadow(0 6px 10px #0004);transition:transform .4s var(--ease)}.hc:hover .ci2{transform:scale(1.12) rotate(-6deg)}
+.cv .tag{position:relative;background:#0000004d;color:#fff;backdrop-filter:blur(6px)}.cv .tag.a{background:#12b8a6cc}
+.pz{position:relative;font-weight:700;font-size:13px;background:#fff;color:#12142a;padding:4px 10px;border-radius:99px}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}.cb h3{margin:4px 0 0;font-size:18px}.cb p{margin:0}.tags{display:flex;gap:6px;flex-wrap:wrap}
+.prog{height:5px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:auto}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:9px}
+.tag{letter-spacing:.01em}
+.hero{padding:88px 0 72px;position:relative;overflow:hidden}.hero .w{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 25% 25%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 25% 25%,#000,transparent 70%);opacity:.55}
+.hero::after{content:"";position:absolute;right:-90px;top:-40px;width:420px;height:420px;border-radius:50%;background:conic-gradient(from 0deg,var(--ac),var(--ac2),var(--ac));filter:blur(90px);opacity:.28;animation:spin 18s linear infinite}
+.hero h1{font-size:clamp(34px,6.4vw,64px);line-height:1.04}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats.card{padding:24px}.stat b{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+input,textarea,select{transition:border-color .2s,box-shadow .2s;background:color-mix(in srgb,var(--bg) 70%,var(--sf))}
+input:hover,textarea:hover,select:hover{border-color:color-mix(in srgb,var(--ac) 50%,var(--bd))}
+input:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.msg{border-left:3px solid currentColor;border-radius:12px}.msg.o{border-left-color:var(--ok)}.msg.e{border-left-color:var(--er)}
+.form{margin:56px auto}.form h2{font-size:28px}
+.lbt tr{transition:background .2s}.lbt tr:hover td{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.cover{box-shadow:var(--shh);position:relative;overflow:hidden}.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0,#fff3,transparent 50%);pointer-events:none}
+.av{box-shadow:0 0 0 2px var(--sf),0 0 0 3px var(--bd)}
+.win .av{transition:transform .3s var(--ease)}
+footer{background:var(--sf)}footer .w{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}footer nav{display:flex;margin:0;gap:4px}
+#app.anim>*{animation:up .5s var(--ease) both}#app.anim .grid>*,#app.anim .stats>*{animation:up .55s var(--ease) both}
+#app.anim .grid>*:nth-child(2){animation-delay:.05s}#app.anim .grid>*:nth-child(3){animation-delay:.1s}#app.anim .grid>*:nth-child(4){animation-delay:.15s}#app.anim .grid>*:nth-child(n+5){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,12px) scale(.96)}}
+body>.msg.o{animation:pop .3s var(--ease);box-shadow:var(--shh)}
+@media(max-width:900px){nav{display:none}#bg{display:inline-flex}header.open nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--sf);padding:10px 20px 16px;margin:0;border-bottom:1px solid var(--bd);box-shadow:var(--sh);animation:up .25s var(--ease)}}
+@media(max-width:700px){#auth a.btn.g[href="#teams"],#auth a.btn.g[href="#judge"]{display:none}header .w{gap:8px}.hero{padding:56px 0 48px}.w{padding:0 16px}.cover{padding:22px}.ci{font-size:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#home">⚡ Hackathon<b>Hub</b></a>
+<nav><a href="#catalog">Соревнования</a><a href="#teams">Команды</a><a href="#org">Организаторам</a><a href="#home" data-s="cats">Категории</a><a href="#home" data-s="winners">Победители</a></nav>
+<div class="sp"></div><button class="btn g ic" id="tg" aria-label="Сменить тему" title="Тема">🌓</button><div id="auth" class="row"></div><button class="btn g ic" id="bg" aria-label="Меню">☰</button></div></header>
+<main id="app"></main>
+<footer><div class="w"><span class="logo">⚡ Hackathon<b style="color:var(--ac)">Hub</b></span><nav><a href="#catalog">Соревнования</a><a href="#teams">Команды</a><a href="#org">Организаторам</a></nav><span class="mu">© 2026 · платформа для хакатонов и IT-соревнований</span></div></footer>
+<script>
+const $=s=>document.querySelector(s),mem={};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={get(k){try{const v=localStorage.getItem(k);return v==null?(mem[k]??null):JSON.parse(v)}catch(e){return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const users=()=>S.get('hh_users')||{};
+const me=()=>{const e=S.get('hh_session');return e?users()[e]:null};
+const hash=async(p,e)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hh:'+e+':'+p)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const code6=()=>String(Math.floor(100000+Math.random()*900000));
+const ini=n=>(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const avatar=(u,c='')=>u.avatar?`<img class="av ${c}" src="${u.avatar}" alt="">`:`<div class="av ${c}">${esc(ini(u.name))}</div>`;
+
+const CATS=[['💻','Программирование'],['🤖','Искусственный интеллект'],['🛡️','Кибербезопасность'],['🌐','Веб-разработка'],['📱','Мобильная разработка'],['🦾','Робототехника'],['🎮','Game Development'],['📊','Data Science'],['🎨','UI/UX Design']];
+const LV=['Новичок','Средний','Продвинутый'];
+const BASE=[
+['ai-agents','AI Agents Challenge',1,3,'2026-12-08','2026-12-22',1840,460,25000,'Nebula Labs','Создайте автономного ИИ-агента, который решает реальную бизнес-задачу.'],
+['algo-cup','Algo Cup Winter',0,2,'2026-12-10','2026-12-20',1320,330,6000,'CodeArena','Командное алгоритмическое соревнование: решайте задачи на скорость и эффективность.'],
+['secure-ctf','CyberShield CTF',2,3,'2027-01-17','2027-01-19',1500,375,12000,'SecOps Guild','Capture the Flag: взлом, защита и разбор уязвимостей за 48 часов.'],
+['web-sprint','Web Sprint',3,1,'2026-12-14','2026-12-28',980,245,6000,'Frontend Community','Соберите быстрый и доступный веб-сервис для локального бизнеса.'],
+['mobile-jam','Mobile App Jam',4,2,'2027-01-10','2027-01-24',870,220,9000,'AppForge','Разработайте мобильное приложение, которое упрощает повседневную жизнь.'],
+['robo-arena','RoboArena 2027',5,3,'2027-02-05','2027-02-07',420,105,15000,'RoboTech Institute','Соревнования автономных роботов: навигация, манипуляторы и зрение.'],
+['game-jam','GameJam Winter',6,1,'2027-01-24','2027-01-26',780,260,8000,'Pixel Union','Сделайте игру за выходные на заданную тему, которую объявят на старте.'],
+['data-cup','Open Data Cup',7,2,'2026-12-05','2026-12-28',1330,330,11000,'OpenData Foundation','Найдите инсайты в открытых данных и предложите модель для прогнозов.'],
+['ux-challenge','UX Redesign Challenge',8,1,'2027-01-05','2027-01-19',610,150,5000,'Design Collective','Перепроектируйте интерфейс реального сервиса: исследование, прототип, тесты.'],
+['ml-vision','Computer Vision Hack',1,2,'2027-02-14','2027-02-28',1100,275,14000,'VisionAI','Модели компьютерного зрения для промышленности и медицины.'],
+['health-data','Health Data Hack',7,3,'2026-12-01','2026-12-31',690,170,13000,'MedData Lab','Анализ медицинских данных и предиктивные модели для клиник.'],
+['indie-fest','Indie Game Fest',6,2,'2027-03-01','2027-03-15',540,135,12000,'Pixel Union','Двухнедельный фестиваль инди-игр с публичным голосованием.'],
+['code-marathon','Autumn Code Marathon',0,1,'2026-10-01','2026-10-15',2050,510,7000,'CodeSchool','Марафон задач для начинающих программистов.'],
+['secure-code','Secure Code Hackathon',2,2,'2026-11-10','2026-11-24',760,190,10000,'SecOps Guild','Поиск и устранение уязвимостей в учебных приложениях.']
+].map(r=>({id:r[0],n:r[1],ci:r[2],c:CATS[r[2]][1],ic:CATS[r[2]][0],lv:r[3],a:r[4],b:r[5],p:r[6],t:r[7],pz:r[8],o:r[9],ds:r[10]}));
+const fd=s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+const fs=s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+const addD=(s,d)=>new Date(new Date(s+'T12:00:00').getTime()+d*864e5).toISOString().slice(0,10);
+const stOf=h=>{const n=Date.now();return n<new Date(h.a+'T00:00:00')?'soon':n>new Date(h.b+'T23:59:59')?'done':'active'};
+const SL={active:'Идёт сейчас',soon:'Скоро',done:'Завершён'};
+const HK=[];
+function buildHK(){
+  const O=S.get('hh_ovr')||{},D=S.get('hh_del')||[],C=S.get('hh_custom')||[],G=Object.values(S.get('hh_reg')||{}),T=Object.values(TM()),P=S.get('hh_pub')||{};
+  const L=[...BASE.filter(h=>!D.includes(h.id)).map(h=>Object.assign(h,O[h.id]||{})),...C.map(c=>({...c}))];
+  L.forEach(h=>{h.c=CATS[h.ci][1];h.ic=CATS[h.ci][0];h.p0=h.p0??h.p??0;h.t0=h.t0??h.t??0;h.p=h.p0+G.filter(l=>l.includes(h.id)).length;h.t=h.t0+T.filter(t=>t.hid===h.id).length;
+    h.s=stOf(h);h.d=h.s==='soon'?'старт '+fs(h.a):h.s==='active'?'до '+fs(h.b):'завершён';h.pp=h.pp||[h.pz*.5,h.pz*.3,h.pz*.2];h.pr='$'+h.pz.toLocaleString('ru-RU');h.sl=h.sl??SOLO.has(h.id);h.pub=!!P[h.id]});
+  HK.length=0;HK.push(...L);
+}
+const WIN=[['Команда NeuroPulse','AI Agents Challenge 2025','$20 000'],['Команда EcoLoop','GreenTech Hack 2025','$8 000'],['Команда ChainGuard','Web3 Builders 2025','$25 000'],['Команда DataForge','Open Data Cup 2025','$9 000']];
+const card=h=>{const pc=Math.max(0,Math.min(100,(Date.now()-new Date(h.a))/(new Date(h.b)-new Date(h.a))*100));return `<a class="card hk hc" href="#h-${h.id}"><div class="cv" style="--h:${h.ci*37+240}"><span class="ci2">${h.ic}</span><span class="tag ${h.s==='active'?'a':''}">${SL[h.s]}</span><span class="pz">🏆 ${h.pr}</span></div><div class="cb"><div class="tags"><span class="tag">${esc(h.c)}</span><span class="tag">${LV[h.lv-1]}</span></div><h3>${esc(h.n)}</h3><p class="cl mu">${esc(h.ds)}</p><div class="prog"><i style="width:${h.s==='soon'?0:h.s==='done'?100:pc}%"></i></div><div class="meta"><span>📅 ${fs(h.a)} — ${fs(h.b)}</span><span>👥 ${h.p}</span></div></div></a>`}
+
+let flash=null;
+function msg(t,k=''){return t?`<div class="msg ${k}">${t}</div>`:''}
+function topbar(){
+  const u=me(),n=u?INV().filter(i=>i.to===u.email&&i.st==='p').length:0,jn=u?HK.filter(h=>role(h.id,u.email)).length:0,nn=u?(NT()[u.email]||[]).filter(x=>!x.r).length:0;
+  $('#auth').innerHTML=u?`<a class="btn g" href="#dash-notif">🔔${nn?' '+nn:''}</a><a class="btn g" href="#teams">Команды${n?' ('+n+')':''}</a>${jn?'<a class="btn g" href="#judge">Судейство</a>':''}<a href="#dash-comps" style="display:flex;align-items:center;gap:8px;color:var(--tx)">${avatar(u)}<span class="mu" style="color:var(--tx)">${esc(u.name.split(' ')[0])}</span></a><button class="btn g" id="out">Выйти</button>`:`<a class="btn" href="#login">Войти</a><a class="btn p" href="#register">Регистрация</a>`;
+  const o=$('#out');if(o)o.onclick=()=>{S.set('hh_session',null);flash=['Вы вышли из аккаунта.','o'];location.hash='#login';route()};
+}
+function home(){
+  const pop=[...HK].sort((a,b)=>b.p-a.p).slice(0,4),soon=HK.filter(h=>h.s==='soon').slice(0,4),act=HK.filter(h=>h.s==='active');
+  $('#app').innerHTML=`<div class="hero"><div class="w"><span class="tag">Сезон 2026–2027 открыт</span><h1 style="margin-top:14px">Строй. Соревнуйся. <span>Побеждай.</span></h1><p>Единая платформа для хакатонов и IT-соревнований: находи конкурсы, собирай команду и выигрывай призы.</p><div class="row"><button class="btn p l" id="find">Найти соревнование</button><button class="btn l" id="mk">Создать хакатон</button></div></div></div>
+<div class="w"><section class="stats card" style="margin-top:-10px"><div class="stat"><b>${HK.length*38}+</b><span>соревнований</span></div><div class="stat"><b>48 000</b><span>участников</span></div><div class="stat"><b>$2,4 млн</b><span>призовой фонд</span></div><div class="stat"><b>62</b><span>страны</span></div></section>
+<section id="events"><h2>🔥 Популярные соревнования</h2><div class="grid">${pop.map(card).join('')}</div></section>
+<section><h2>📅 Ближайшие хакатоны</h2><div class="grid">${soon.map(card).join('')}</div></section>
+<section><h2>⚡ Активные соревнования</h2><div class="grid">${act.slice(0,4).map(card).join('')}</div></section>
+<section id="cats"><h2>Категории</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${CATS.map(c=>`<a class="card cat" href="#catalog" data-c="${c[1]}" style="color:var(--tx)"><i>${c[0]}</i>${c[1]}</a>`).join('')}</div></section>
+<section id="winners"><h2>🏆 Победители последних соревнований</h2><div class="grid">${WIN.map(w=>`<div class="card win"><div class="av">🏆</div><div><b>${w[0]}</b><br><small>${w[1]} · ${w[2]}</small></div></div>`).join('')}</div></section></div>`;
+  $('#find').onclick=()=>{F.cat='';location.hash='#catalog'};
+  $('#mk').onclick=()=>{if(!me()){flash=['Чтобы создать хакатон, войдите в аккаунт.'];location.hash='#login'}else location.hash='#oe-new'};
+}
+function alert_(t){const d=document.createElement('div');d.className='msg o';d.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9;max-width:90vw;background:var(--sf);border:1px solid var(--bd)';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3500)}
+function shell(t,inner){$('#app').innerHTML=`<div class="w"><div class="form card"><h2>${t}</h2>${flash?msg(flash[0],flash[1]):''}<div id="m"></div>${inner}</div></div>`;flash=null}
+const note=m=>`Письмо отправлено на <b>${esc(m.email)}</b>.<br><span class="mu">Демо-режим: реальной почты здесь нет, поэтому код показан на экране → </span><span class="code">${m.code}</span>`;
+function setM(t,k){$('#m').innerHTML=msg(t,k)}
+
+function register(){
+  shell('Регистрация',`<label>Имя</label><input id="n" autocomplete="name"><label>Email</label><input id="e" type="email" autocomplete="email"><label>Пароль (минимум 8 символов)</label><input id="p" type="password" autocomplete="new-password"><br><br><button class="btn p" id="go" style="width:100%">Создать аккаунт</button><p class="mu">Уже есть аккаунт? <a href="#login">Войти</a></p>`);
+  $('#go').onclick=async()=>{
+    const n=$('#n').value.trim(),e=$('#e').value.trim().toLowerCase(),p=$('#p').value,U=users();
+    if(n.length<2)return setM('Введите имя.','e');
+    if(!/^\S+@\S+\.\S+$/.test(e))return setM('Некорректный email.','e');
+    if(p.length<8)return setM('Пароль должен быть не короче 8 символов.','e');
+    if(U[e]&&U[e].verified)return setM('Этот email уже зарегистрирован. <a href="#login">Войти</a>','e');
+    U[e]={name:n,email:e,hash:await hash(p,e),bio:'',avatar:'',verified:false,created:Date.now()};S.set('hh_users',U);
+    S.set('hh_pending',{email:e,code:code6(),type:'verify'});location.hash='#verify';route();
+  };
+}
+function verify(){
+  const m=S.get('hh_pending');if(!m||m.type!=='verify'){location.hash='#login';return}
+  shell('Подтвердите email',`<div class="msg">${note(m)}</div><label>Код из письма</label><input id="c" inputmode="numeric" maxlength="6"><br><br><button class="btn p" id="go" style="width:100%">Подтвердить</button><p class="mu"><a href="#verify" id="re">Отправить код ещё раз</a></p>`);
+  $('#go').onclick=()=>{
+    if($('#c').value.trim()!==m.code)return setM('Неверный код.','e');
+    const U=users();U[m.email].verified=true;S.set('hh_users',U);S.set('hh_pending',null);S.set('hh_session',m.email);
+    flash=['Email подтверждён. Добро пожаловать!','o'];location.hash='#dash-comps';route();
+  };
+  $('#re').onclick=ev=>{ev.preventDefault();m.code=code6();S.set('hh_pending',m);verify()};
+}
+function login(){
+  shell('Вход',`<label>Email</label><input id="e" type="email" autocomplete="email"><label>Пароль</label><input id="p" type="password" autocomplete="current-password"><br><br><button class="btn p" id="go" style="width:100%">Войти</button><p class="mu"><a href="#forgot">Забыли пароль?</a> · <a href="#register">Регистрация</a></p>`);
+  $('#go').onclick=async()=>{
+    const e=$('#e').value.trim().toLowerCase(),u=users()[e];
+    if(!u||u.hash!==await hash($('#p').value,e))return setM('Неверный email или пароль.','e');
+    if(!u.verified){S.set('hh_pending',{email:e,code:code6(),type:'verify'});flash=['Сначала подтвердите email.'];location.hash='#verify';return route()}
+    S.set('hh_session',e);location.hash='#dash-comps';route();
+  };
+}
+function forgot(){
+  const m=S.get('hh_pending'),step=m&&m.type==='reset'&&m.sent;
+  if(!step){
+    shell('Восстановление пароля',`<p class="mu">Укажите email — мы отправим код для сброса пароля.</p><label>Email</label><input id="e" type="email"><br><br><button class="btn p" id="go" style="width:100%">Получить код</button><p class="mu"><a href="#login">Назад ко входу</a></p>`);
+    $('#go').onclick=()=>{
+      const e=$('#e').value.trim().toLowerCase();
+      if(users()[e])S.set('hh_pending',{email:e,code:code6(),type:'reset',sent:true});
+      else return setM('Аккаунт с таким email не найден.','e');
+      forgot();
+    };
+  }else{
+    shell('Новый пароль',`<div class="msg">${note(m)}</div><label>Код из письма</label><input id="c" inputmode="numeric" maxlength="6"><label>Новый пароль</label><input id="p" type="password" autocomplete="new-password"><br><br><button class="btn p" id="go" style="width:100%">Сменить пароль</button>`);
+    $('#go').onclick=async()=>{
+      if($('#c').value.trim()!==m.code)return setM('Неверный код.','e');
+      if($('#p').value.length<8)return setM('Пароль должен быть не короче 8 символов.','e');
+      const U=users();U[m.email].hash=await hash($('#p').value,m.email);U[m.email].verified=true;S.set('hh_users',U);S.set('hh_pending',null);
+      flash=['Пароль изменён. Войдите с новым паролем.','o'];location.hash='#login';route();
+    };
+  }
+}
+function profile(){
+  const u=me();if(!u){flash=['Войдите, чтобы открыть профиль.'];location.hash='#login';return}
+  shell('Мой профиль',`<div class="pr"><div id="av">${avatar(u)}</div><div><button class="btn" id="up">Загрузить аватар</button> <button class="btn g" id="rm">Удалить</button><input type="file" id="f" accept="image/*" hidden><div class="mu">${esc(u.email)} · ${u.verified?'email подтверждён ✓':'не подтверждён'}</div></div></div><label>Имя</label><input id="n" value="${esc(u.name)}"><label>Навыки (через запятую)</label><input id="sk" maxlength="120" value="${esc(u.skills)}" placeholder="React, Python, Figma"><label>О себе</label><textarea id="b" rows="4" maxlength="400" placeholder="Стек, опыт, чем гордитесь…">${esc(u.bio)}</textarea><br><br><button class="btn p" id="sv" style="width:100%">Сохранить</button>`);
+  const save=p=>{const U=users();Object.assign(U[u.email],p);S.set('hh_users',U);topbar()};
+  $('#up').onclick=()=>$('#f').click();
+  $('#rm').onclick=()=>{save({avatar:''});profile();setM('Аватар удалён.','o')};
+  $('#f').onchange=ev=>{
+    const f=ev.target.files[0];if(!f)return;
+    if(!f.type.startsWith('image/'))return setM('Выберите изображение.','e');
+    const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+      const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(im.width,im.height);
+      c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,192,192);
+      save({avatar:c.toDataURL('image/jpeg',.85)});profile();setM('Аватар обновлён.','o')};
+      im.onerror=()=>setM('Не удалось прочитать файл.','e');im.src=r.result};r.readAsDataURL(f);
+  };
+  $('#sv').onclick=()=>{const n=$('#n').value.trim();if(n.length<2)return setM('Имя слишком короткое.','e');save({name:n,skills:$('#sk').value.trim(),bio:$('#b').value.trim()});setM('Профиль сохранён.','o')};
+}
+const F={q:'',cat:'',st:'',lv:'',sort:'asc'};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(a)F.cat=a.dataset.c});
+function catalog(){
+  const o=(arr,v)=>arr.map(([k,l])=>`<option value="${esc(k)}" ${v===k?'selected':''}>${esc(l)}</option>`).join('');
+  $('#app').innerHTML=`<div class="w"><section><h2>Каталог соревнований</h2><div class="card flt"><input id="q" placeholder="🔍 Поиск по названию, описанию, организатору" value="${esc(F.q)}"><select id="fc">${o([['','Все категории'],...CATS.map(c=>[c[1],c[1]])],F.cat)}</select><select id="fs">${o([['','Любой статус'],['active','Идёт сейчас'],['soon','Скоро'],['done','Завершённые']],F.st)}</select><select id="fl">${o([['','Любая сложность'],['1','Новичок'],['2','Средний'],['3','Продвинутый']],F.lv)}</select><select id="fo">${o([['asc','Дата: сначала ранние'],['desc','Дата: сначала поздние']],F.sort)}</select></div><p class="mu" id="cnt"></p><div class="grid" id="list"></div></section></div>`;
+  const upd=()=>{F.q=$('#q').value;F.cat=$('#fc').value;F.st=$('#fs').value;F.lv=$('#fl').value;F.sort=$('#fo').value;const q=F.q.trim().toLowerCase();
+    const L=HK.filter(h=>(!F.cat||h.c===F.cat)&&(!F.st||h.s===F.st)&&(!F.lv||h.lv==F.lv)&&(!q||(h.n+' '+h.ds+' '+h.o+' '+h.c).toLowerCase().includes(q)));
+    L.sort((x,y)=>(x.a<y.a?-1:x.a>y.a?1:0)*(F.sort==='asc'?1:-1));
+    $('#cnt').textContent='Найдено: '+L.length;
+    $('#list').innerHTML=L.length?L.map(card).join(''):'<div class="card">Ничего не найдено. Измените фильтры.</div>'};
+  ['q','fc','fs','fl','fo'].forEach(i=>$('#'+i).addEventListener(i==='q'?'input':'change',upd));upd();
+}
+const REQ=['Рабочее решение с исходным кодом в публичном репозитории|Инструкция по запуску в README|Допустим любой язык программирования','Прототип агента или модели с демонстрацией на реальных данных|Описание архитектуры и используемых моделей|Честное указание всех сторонних датасетов и API','Отчёты об уязвимостях с воспроизводимыми шагами|Предложения по исправлению|Только учебные стенды организаторов','Работающий веб-сервис по публичной ссылке|Адаптивная вёрстка и базовая доступность|Код в репозитории','Установочный файл или тестовая сборка|Видео-демонстрация до 3 минут|Описание целевой аудитории','Видео работы робота или симуляции|Схема и список компонентов|Код управления в репозитории','Играбельная сборка и видео геймплея|Все ассеты имеют разрешённую лицензию|Описание механик на одну страницу','Воспроизводимый ноутбук или скрипт|Отчёт с метриками и выводами|Данные только из разрешённых источников','Кликабельный прототип в Figma или аналоге|Результаты исследования и тестов|Дизайн-система на одну страницу'];
+const CRIT=[['Инновационность',30],['Техническая реализация',30],['Практическая ценность',20],['Дизайн и удобство',10],['Презентация',10]];
+function detail(id){
+  const h=HK.find(x=>x.id===id);if(!h){location.hash='#catalog';return}
+  const u=me(),RG=S.get('hh_reg')||{},mine=!!u&&(RG[u.email]||[]).includes(h.id);
+  const mid=addD(h.a,Math.round((new Date(h.b)-new Date(h.a))/864e5/2)),sch=[[h.a,'Открытие и старт хакатона'],[addD(h.a,1),'Формирование команд, вопросы организаторам'],[mid,'Консультации с менторами'],[addD(h.b,-1),'Дедлайн сдачи проектов'],[h.b,'Защита проектов и объявление победителей']];
+  const btn=h.s==='done'?'<button class="btn l" disabled style="width:100%">Регистрация закрыта</button>':`<button class="btn ${mine?'':'p'} l" id="rg" style="width:100%">${mine?'Отменить регистрацию':'Зарегистрироваться'}</button>`;
+  const hue=h.ci*37+240;
+  $('#app').innerHTML=`<div class="w"><p style="margin:18px 0"><a href="#catalog">← Все соревнования</a></p>
+<div class="cover" style="background:linear-gradient(135deg,hsl(${hue} 70% 42%),hsl(${hue+50} 75% 30%))"><div class="ci">${h.ic}</div><div><span class="tag" style="background:#fff3;color:#fff">${SL[h.s]} · ${LV[h.lv-1]}</span><h1>${esc(h.n)}</h1><div>${esc(h.c)} · организатор ${esc(h.o)}</div></div></div>
+<div class="dg"><div>
+<div class="card"><h2>О хакатоне</h2><p>${esc(h.ds)} Участвуйте командой до 5 человек или соберите её уже на старте. Лучшие проекты получат призы, менторскую поддержку и приглашения в акселератор организатора.</p></div><br>
+<div class="card"><h2>Правила участия</h2><ul><li>Команда — от 1 до 5 человек, один человек может быть только в одной команде.</li><li>Работа над проектом начинается только после официального старта.</li><li>Разрешены открытые библиотеки и сервисы при указании источников.</li><li>Плагиат и использование чужих проектов ведут к дисквалификации.</li><li>После окончания приёма проектов изменения отправки блокируются.</li><li>Решение жюри окончательное.</li></ul></div><br>
+<div class="card"><h2>Требования к проектам</h2><ul>${REQ[h.ci].split('|').map(x=>'<li>'+x+'</li>').join('')}</ul></div><br>
+<div class="card"><h2>Критерии оценки</h2>${crit(h.id).map(c=>`<div style="margin:10px 0"><div class="meta" style="margin:0 0 4px"><span style="color:var(--tx)">${c[0]}</span><b>${c[1]}%</b></div><div class="bar"><i style="width:${c[1]*3}%"></i></div></div>`).join('')}</div><br>
+<div class="card"><h2>Расписание</h2>${sch.map(x=>`<div class="win" style="margin:10px 0"><b style="min-width:120px">${fd(x[0])}</b><span>${x[1]}</span></div>`).join('')}</div></div>
+<aside><div class="card" style="position:sticky;top:80px"><div class="stat" style="text-align:left"><span>Призовой фонд</span><b>${h.pr}</b></div><div class="mu">🥇 $${h.pp[0].toLocaleString('ru-RU')} · 🥈 $${h.pp[1].toLocaleString('ru-RU')} · 🥉 $${h.pp[2].toLocaleString('ru-RU')}</div><hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><p>👥 Участников: <b>${h.p}</b></p><p>🧑‍🤝‍🧑 Команд: <b>${h.t}</b></p><p>📅 Начало: <b>${fd(h.a)}</b></p><p>🏁 Окончание: <b>${fd(h.b)}</b></p><p>🏢 Организатор: <b>${esc(h.o)}</b></p>${mine?'<div class="msg o">Вы зарегистрированы ✓</div>':''}${btn}<hr style="border:0;border-top:1px solid var(--bd);margin:16px 0">${teamBlock(h,u)}${orgBlock(h,u)}</div></aside></div></div>`;
+  const b=$('#rg');if(b)b.onclick=()=>{
+    if(!me()){flash=['Войдите или зарегистрируйтесь, чтобы участвовать.'];location.hash='#login';return}
+    if(mine&&myTeam(u.email,h.id))return alert_('Сначала покиньте команду или удалите её.');const G=S.get('hh_reg')||{},L=G[u.email]||[];G[u.email]=mine?L.filter(x=>x!==h.id):[...L,h.id];S.set('hh_reg',G);if(!mine)notify(u.email,'Вы зарегистрированы на «'+h.n+'»','#h-'+h.id,'reg');
+    detail(id);alert_(mine?'Регистрация отменена.':'Вы зарегистрированы на «'+h.n+'».');
+  };
+}
+
+
+const ROLES=['Капитан','Разработчик','Дизайнер','Аналитик','Менеджер','Тестировщик'];
+const SOLO=new Set(['algo-cup','web-sprint','data-cup','ux-challenge','code-marathon','game-jam','health-data']);
+const DEMO=[['d1','Алия Нурланова','Frontend-разработчик, 3 года опыта','React, TypeScript, UI'],['d2','Данияр Сейтказин','Backend-инженер, люблю хакатоны','Python, Go, PostgreSQL'],['d3','Мария Волкова','Дизайнер продуктов','Figma, UX-исследования, прототипы'],['d4','Тимур Ахметов','ML-инженер','PyTorch, Data Science, NLP'],['d5','Елена Ким','Мобильный разработчик','Flutter, Kotlin, Swift'],['d6','Артём Лебедев','Специалист по кибербезопасности','Pentest, CTF, Linux']];
+const pid=e=>{let h=5381;for(const c of e)h=(h*33^c.charCodeAt(0))>>>0;return 'p'+h.toString(36)};
+const people=()=>[...Object.values(users()).filter(u=>u.verified).map(u=>({id:pid(u.email),e:u.email,name:u.name,bio:u.bio,sk:u.skills||'',avatar:u.avatar})),...DEMO.map(d=>({id:d[0],e:d[0]+'@demo',name:d[1],bio:d[2],sk:d[3],demo:1}))];
+const person=e=>people().find(p=>p.e===e)||{id:'x',e,name:e};
+const TM=()=>S.get('hh_teams')||{},INV=()=>S.get('hh_inv')||[];
+const myTeam=(e,hid)=>Object.values(TM()).find(t=>t.hid===hid&&t.m.some(m=>m.e===e));
+const myTeams=e=>Object.values(TM()).filter(t=>t.m.some(m=>m.e===e));
+const capOf=t=>t.m[0].e;
+const addReg=(e,hid)=>{const G=S.get('hh_reg')||{};if(!(G[e]||[]).includes(hid)){const H=HK.find(x=>x.id===hid);notify(e,'Вы зарегистрированы на «'+(H?H.n:'')+'»','#h-'+hid,'reg')}G[e]=[...new Set([...(G[e]||[]),hid])];S.set('hh_reg',G)};
+const logoEl=(t,c='')=>t.logo?`<img class="av ${c}" src="${t.logo}" alt="">`:`<div class="av ${c}">${esc(ini(t.name))}</div>`;
+const okUrl=(v,gh)=>/^https:\/\/[^\s"<>]+$/.test(v)&&(!gh||/^https:\/\/(www\.)?github\.com\/[^\s]+/.test(v));
+const link=v=>okUrl(v)?`<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`:'<span class="mu">не указана</span>';
+function shrink(f,sz,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=sz;const q=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-q)/2,(im.height-q)/2,q,q,0,0,sz,sz);cb(c.toDataURL('image/jpeg',.85))};im.onerror=()=>alert_('Не удалось прочитать изображение.');im.src=r.result};r.readAsDataURL(f)}
+function mkTeam(hid,e,name,desc,logo,solo){const T=TM(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);T[id]={id,hid,name,desc,logo,solo,m:[{e,r:'Капитан'}],pn:'',ps:'',idea:'',gh:'',dm:'',files:[],st:'draft',at:0};S.set('hh_teams',T);addReg(e,hid);return id}
+function teamBlock(h,u){
+  const sl=`<p class="mu">Индивидуальное участие: ${h.sl?'разрешено организатором':'не разрешено, нужна команда'}</p>`;
+  if(!u)return sl;const t=myTeam(u.email,h.id);
+  if(t)return `${sl}<a class="btn p l" style="width:100%" href="#t-${t.id}">Рабочее пространство</a>`;
+  if(h.s==='done')return sl;
+  return `${sl}<a class="btn l" style="width:100%;margin-bottom:8px" href="#nt-${h.id}">Создать команду</a>${h.sl?`<button class="btn l" style="width:100%" data-a="solo" data-h="${h.id}">Участвовать индивидуально</button>`:''}`;
+}
+function newTeam(hid){
+  const h=HK.find(x=>x.id===hid),u=me();if(!h){location.hash='#catalog';return}
+  if(!u){flash=['Войдите, чтобы создать команду.'];location.hash='#login';return}
+  const ex=myTeam(u.email,hid);if(ex){location.hash='#t-'+ex.id;return}
+  let logo='';
+  shell('Новая команда',`<p class="mu">Хакатон: <a href="#h-${h.id}">${esc(h.n)}</a></p><div class="pr"><div id="lg"><div class="av">👥</div></div><div><button class="btn" id="up">Логотип команды</button><input type="file" id="f" accept="image/*" hidden></div></div><label>Название команды</label><input id="n" maxlength="40"><label>Описание</label><textarea id="d" rows="3" maxlength="300"></textarea><br><br><button class="btn p" id="go" style="width:100%">Создать команду</button>`);
+  $('#up').onclick=()=>$('#f').click();
+  $('#f').onchange=e=>{const f=e.target.files[0];if(f)shrink(f,128,d=>{logo=d;$('#lg').innerHTML=`<img class="av" src="${d}" alt="">`})};
+  $('#go').onclick=()=>{const n=$('#n').value.trim();if(n.length<2)return setM('Введите название команды.','e');location.hash='#t-'+mkTeam(hid,u.email,n,$('#d').value.trim(),logo,false)};
+}
+function personRow(p){
+  const u=me(),ct=u?myTeams(u.email).filter(t=>capOf(t)===u.email&&!t.solo&&t.m.length<5&&HK.find(h=>h.id===t.hid).s!=='done'&&!t.m.some(m=>m.e===p.e)):[];
+  return `<div class="card win" style="flex-wrap:wrap">${avatar(p)}<div style="flex:1;min-width:160px"><a href="#u-${p.id}"><b>${esc(p.name)}</b></a><br><small>${esc(p.sk||p.bio||'')}</small></div>${ct.length?`<select id="ps-${p.id}">${ct.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select><button class="btn" data-a="invsel" data-e="${esc(p.e)}" data-s="ps-${p.id}">Пригласить</button>`:''}</div>`;
+}
+function searchBox(res,exclude){
+  const q=$('#is').value.trim().toLowerCase(),me_=me().email;
+  const L=people().filter(p=>p.e!==me_&&!(exclude||[]).includes(p.e)&&(!q||(p.name+' '+p.sk+' '+p.bio).toLowerCase().includes(q)));
+  $(res).innerHTML=L.length?L.map(personRow).join(''):'<div class="card mu">Никого не найдено.</div>';
+}
+function teams(){
+  const u=me();if(!u){flash=['Войдите, чтобы открыть раздел «Команды».'];location.hash='#login';return}
+  const inv=INV().filter(i=>i.to===u.email&&i.st==='p'),mt=myTeams(u.email);
+  $('#app').innerHTML=`<div class="w"><section><h2>Приглашения</h2>${inv.length?inv.map(i=>{const t=TM()[i.t];if(!t)return'';const h=HK.find(x=>x.id===t.hid);return `<div class="card win" style="margin-bottom:10px;flex-wrap:wrap">${logoEl(t)}<div style="flex:1"><b>${esc(t.name)}</b><br><small>${esc(h.n)} · от ${esc(person(i.from).name)}</small></div><button class="btn p" data-a="acc" data-i="${i.id}">Принять</button><button class="btn" data-a="dec" data-i="${i.id}">Отклонить</button></div>`}).join(''):'<div class="card mu">Новых приглашений нет.</div>'}</section>
+<section><h2>Мои команды</h2><div class="grid">${mt.length?mt.map(t=>{const h=HK.find(x=>x.id===t.hid);return `<a class="card hk win" href="#t-${t.id}">${logoEl(t)}<div><b>${esc(t.name)}</b><br><small>${esc(h.n)} · ${t.solo?'индивидуально':t.m.length+' чел.'} · ${t.st==='sent'?'отправлено':'черновик'}</small></div></a>`}).join(''):'<div class="card mu">У вас пока нет команд. Откройте страницу хакатона, чтобы создать команду.</div>'}</div></section>
+<section><h2>Поиск участников</h2><input id="is" placeholder="🔍 Имя, навыки или описание"><br><br><div id="res" class="grid" style="grid-template-columns:1fr"></div></section></div>`;
+  $('#is').oninput=()=>searchBox('#res');searchBox('#res');
+}
+function profileView(id){
+  const p=people().find(x=>x.id===id);if(!p){location.hash='#teams';return}
+  const ts=myTeams(p.e);
+  $('#app').innerHTML=`<div class="w"><p style="margin:18px 0"><a href="#teams">← Команды и участники</a></p><div class="card"><div class="pr">${avatar(p)}<div><h2 style="margin:0">${esc(p.name)}</h2>${p.demo?'<span class="tag">Демо-профиль</span>':''}</div></div><label>Навыки</label>${esc(p.sk)||'<span class="mu">не указаны</span>'}<label>О себе</label>${esc(p.bio)||'<span class="mu">не указано</span>'}<label>Команды</label>${ts.length?ts.map(t=>`<a href="#t-${t.id}">${esc(t.name)}</a> `).join(' · '):'<span class="mu">не состоит в командах</span>'}</div>${me()&&me().email!==p.e?'<br>'+personRow(p):''}</div>`;
+}
+function team(id){
+  const t=TM()[id];if(!t){location.hash='#teams';return}
+  const h=HK.find(x=>x.id===t.hid),u=me(),mem=u&&t.m.find(m=>m.e===u.email),cap=!!u&&capOf(t)===u.email,lock=h.s==='done';
+  const ml=t.m.map(m=>{const p=person(m.e);return `<div class="win" style="margin:10px 0">${avatar(p)}<div style="flex:1"><a href="#u-${p.id}"><b>${esc(p.name)}</b></a><br><small>${m.r}</small></div>${cap&&m.r!=='Капитан'?`<select data-role data-t="${id}" data-e="${esc(m.e)}">${ROLES.slice(1).map(r=>`<option ${r===m.r?'selected':''}>${r}</option>`).join('')}</select><button class="btn g" data-a="kick" data-t="${id}" data-e="${esc(m.e)}">Удалить</button>`:''}</div>`}).join('');
+  const pend=INV().filter(i=>i.t===id&&i.st==='p');
+  const canInv=cap&&!t.solo&&t.m.length<5&&h.s!=='done';
+  const ro=lock?'readonly':'';
+  const work=mem?`<div class="card"><h2>Рабочее пространство</h2><label>Название проекта</label><input id="pn" ${ro} maxlength="60" value="${esc(t.pn)}"><label>Краткая информация</label><input id="ps" ${ro} maxlength="160" value="${esc(t.ps)}"><label>Описание идеи</label><textarea id="idea" ${ro} rows="6" maxlength="3000">${esc(t.idea)}</textarea><label>Ссылка на GitHub (https://github.com/…)</label><input id="gh" ${ro} value="${esc(t.gh)}"><label>Ссылка на демонстрацию (https://…)</label><input id="dm" ${ro} value="${esc(t.dm)}"><br><br>${lock?'<p class="mu">Приём проектов завершён: изменения заблокированы согласно правилам соревнования.</p>':'<button class="btn p" data-a="savew" data-t="'+id+'">'+(t.st==='sent'?'Сохранить изменения отправки':'Сохранить черновик')+'</button>'}<div id="wm"></div></div><br>
+<div class="card"><h2>Презентация и документация</h2>${t.files.length?t.files.map((f,i)=>`<div class="win" style="margin:8px 0"><span style="flex:1">📎 ${esc(f.n)} <small class="mu">${Math.ceil(f.s/1024)} КБ</small></span><button class="btn" data-a="dl" data-t="${id}" data-n="${i}">Скачать</button>${lock?'':`<button class="btn g" data-a="delf" data-t="${id}" data-n="${i}">Удалить</button>`}</div>`).join(''):'<p class="mu">Файлов пока нет.</p>'}${lock?'':'<input type="file" id="fu" hidden><button class="btn" id="fub">Загрузить презентацию или документацию (до 300 КБ, до 5 файлов)</button>'}</div><br>
+<div class="card"><h2>Отправка проекта</h2><p>Статус: <span class="tag ${t.st==='sent'?'a':''}">${t.st==='sent'?'Отправлено '+new Date(t.at).toLocaleString('ru-RU'):'Черновик'}</span>${t.st==='sent'&&h.s!=='done'?'<br><small class="mu">Отправку можно редактировать до '+fd(h.b)+'</small>':''}${t.st==='sent'?'<br><small class="mu">Оценок жюри: '+rank(h.id).find(r=>r.t.id===id).js.length+'</small>':''}</p><ul><li>${t.pn?'✅':'⬜'} Название проекта</li><li>${t.idea.length>=30?'✅':'⬜'} Описание идеи (от 30 символов)</li><li>${okUrl(t.gh,1)?'✅':'⬜'} Ссылка на GitHub</li><li>${okUrl(t.dm)?'✅':'➖'} Демонстрация (необязательно)</li><li>${t.files.length?'✅':'➖'} Презентация или документация</li></ul><br>${h.s==='done'&&t.st!=='sent'?'<p class="mu">Приём проектов завершён.</p>':!cap?'<p class="mu">Отправить проект может капитан команды.</p>':t.st==='sent'?(h.s==='done'?'':`<button class="btn" data-a="unsend" data-t="${id}">Отозвать отправку</button>`):`<button class="btn p l" data-a="send" data-t="${id}">Отправить финальный проект</button>`}<div id="sm"></div></div>${mem&&h.pub&&t.st==='sent'?'<br>'+fbCard(t):''}`
+  :`<div class="card"><h2>Проект</h2><p>${esc(t.pn)||'<span class="mu">Проект пока не описан.</span>'}</p><p class="mu">Рабочее пространство доступно только участникам команды.</p></div>`;
+  $('#app').innerHTML=`<div class="w"><p style="margin:18px 0"><a href="#teams">← Команды</a></p><div class="card pr" style="margin-bottom:20px">${logoEl(t)}<div style="flex:1"><h2 style="margin:0">${esc(t.name)}</h2><div class="mu"><a href="#h-${h.id}">${esc(h.n)}</a> · ${t.solo?'индивидуальное участие':t.m.length+' из 5 участников'} · <a href="#lb-${h.id}">Таблица лидеров</a></div><p>${esc(t.desc)}</p></div></div>
+<div class="dg"><div>${work}</div><aside><div class="card"><h2>Участники</h2>${ml}${mem&&!cap?`<button class="btn" data-a="leave" data-t="${id}">Покинуть команду</button>`:''}${cap?`<button class="btn g" data-a="delt" data-t="${id}" style="color:var(--er)">Удалить команду</button>`:''}</div>
+${canInv?`<br><div class="card"><h2>Пригласить</h2><input id="is" placeholder="🔍 Поиск участников"><div id="res" style="margin-top:10px"></div></div>`:''}
+${cap&&pend.length?`<br><div class="card"><h2>Ожидают ответа</h2>${pend.map(i=>`<div class="win" style="margin:8px 0"><span style="flex:1">${esc(person(i.to).name)}</span><button class="btn g" data-a="cinv" data-i="${i.id}">Отменить</button></div>`).join('')}</div>`:''}</aside></div></div>`;
+  if(canInv){const ex=t.m.map(m=>m.e).concat(pend.map(i=>i.to));const f=()=>{searchBox('#res',ex);$('#res').querySelectorAll('select').forEach(s=>s.value=id)};$('#is').oninput=f;f()}
+  const fb=$('#fub');if(fb){fb.onclick=()=>$('#fu').click();$('#fu').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>300*1024)return alert_('Файл больше 300 КБ.');if(t.files.length>=5)return alert_('Не больше 5 файлов.');const r=new FileReader();r.onload=()=>{const T=TM();T[id].files.push({n:f.name,s:f.size,d:r.result});S.set('hh_teams',T);route(true)};r.readAsDataURL(f)}}
+}
+function inv(tid,e){
+  const T=TM()[tid],I=INV(),u=me();if(!T||!u||capOf(T)!==u.email)return;
+  if(T.solo||T.m.length>=5)return alert_('Команда заполнена.');
+  if(T.m.some(m=>m.e===e))return alert_('Участник уже в команде.');
+  if(I.some(i=>i.t===tid&&i.to===e&&i.st==='p'))return alert_('Приглашение уже отправлено.');
+  I.push({id:Date.now().toString(36),t:tid,to:e,from:u.email,st:'p'});S.set('hh_inv',I);notify(e,'Вас пригласили в команду «'+T.name+'»','#dash-inv','inv');alert_('Приглашение отправлено.');route(true);
+}
+let armT=null;
+const armed=b=>{if(b.dataset.arm)return true;b.dataset.arm=1;const o=b.textContent;b.textContent='Нажмите ещё раз';clearTimeout(armT);armT=setTimeout(()=>{delete b.dataset.arm;b.textContent=o},3000);return false};
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const d=b.dataset,u=me(),T=TM(),t=T[d.t],sv=()=>{S.set('hh_teams',T);route(true)};
+  if(!u)return;
+  switch(d.a){
+  case 'solo':{if(myTeam(u.email,d.h))return;location.hash='#t-'+mkTeam(d.h,u.email,u.name,'Индивидуальный участник',u.avatar||'',true);break}
+  case 'invsel':inv($('#'+d.s).value,d.e);break;
+  case 'kick':if(t&&capOf(t)===u.email&&armed(b)){t.m=t.m.filter(m=>m.e!==d.e);sv()}break;
+  case 'leave':if(t&&armed(b)){t.m=t.m.filter(m=>m.e!==u.email);S.set('hh_teams',T);location.hash='#teams'}break;
+  case 'delt':if(t&&capOf(t)===u.email&&armed(b)){delete T[d.t];S.set('hh_inv',INV().filter(i=>i.t!==d.t));S.set('hh_teams',T);location.hash='#teams'}break;
+  case 'cinv':S.set('hh_inv',INV().filter(i=>i.id!==d.i));route(true);break;
+  case 'acc':case 'dec':{const I=INV(),i=I.find(x=>x.id===d.i),tt=i&&T[i.t];if(!tt)break;
+    if(d.a==='acc'){if(myTeam(u.email,tt.hid))return alert_('Вы уже состоите в команде на этом хакатоне.');if(tt.m.length>=5)return alert_('Команда уже заполнена.');tt.m.push({e:u.email,r:'Разработчик'});addReg(u.email,tt.hid);S.set('hh_teams',T)}
+    i.st=d.a==='acc'?'a':'d';S.set('hh_inv',I);notify(i.from,u.name+(d.a==='acc'?' принял(а)':' отклонил(а)')+' приглашение в команду «'+tt.name+'»','#t-'+tt.id,'inv');topbar();route(true);break}
+  case 'savew':case 'send':case 'unsend':{if(!t||!t.m.some(m=>m.e===u.email))break;if(HK.find(x=>x.id===t.hid).s==='done')return alert_('Приём проектов завершён: изменения заблокированы.');const tx=document.getElementById('pn');
+    if(tx){const g=i=>$('#'+i).value.trim();if(g('gh')&&!okUrl(g('gh'),1)||g('dm')&&!okUrl(g('dm')))return $('#wm').innerHTML=msg('Ссылки должны начинаться с https://, GitHub — с https://github.com/','e');Object.assign(t,{pn:g('pn'),ps:g('ps'),idea:g('idea'),gh:g('gh'),dm:g('dm')})}
+    if(t.st==='sent'&&(!t.pn||t.idea.length<30||!okUrl(t.gh,1)))return $('#wm').innerHTML=msg('Отправленный проект должен содержать название, описание от 30 символов и ссылку на GitHub.','e');if(d.a==='savew'){sv();alert_('Сохранено.');break}
+    if(d.a==='unsend'){t.st='draft';sv();break}
+    if(capOf(t)!==u.email)break;if(!t.pn||t.idea.length<30||!okUrl(t.gh,1)){S.set('hh_teams',T);return $('#sm').innerHTML=msg('Заполните название, описание (от 30 символов) и ссылку на GitHub, затем сохраните.','e')}
+    if(armed(b)){t.st='sent';t.at=Date.now();sv()}break}
+  case 'delf':if(t&&HK.find(x=>x.id===t.hid).s!=='done'){t.files.splice(+d.n,1);sv()}break;
+  case 'dl':{const f=t&&t.files[+d.n];if(!f)break;const dl=await claude.use('downloads');if(!dl)return alert_('Скачивание недоступно в этом окне.');try{await dl.save({filename:f.n,data:await (await fetch(f.d)).blob()})}catch(er){alert_(er&&er.code==='declined'?'Скачивание отменено.':'Этот тип файла нельзя скачать: '+(er&&er.message||''))}break}
+  }
+});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-role]');if(!s)return;const T=TM(),t=T[s.dataset.t],m=t&&t.m.find(x=>x.e===s.dataset.e);if(m&&me()&&capOf(t)===me().email){m.r=s.value;S.set('hh_teams',T);alert_('Роль изменена.')}});
+
+
+const ORG=()=>S.get('hh_org')||{},orgOf=h=>ORG()[h]||null,SC=()=>S.get('hh_sc')||{};
+const critL=hid=>{const o=orgOf(hid);return o&&o.crit?o.crit:CRIT.map((c,i)=>({id:'c'+i,n:c[0],w:c[1]}))};
+const crit=hid=>{const L=critL(hid),t=L.reduce((a,c)=>a+c.w,0)||1;return L.map(c=>[c.n,Math.round(c.w/t*100)])};
+const role=(hid,e)=>{const o=orgOf(hid);return !o?'':o.org===e?'org':(o.judges||[]).includes(e)?'judge':''};
+const total=(hid,sc)=>{const L=critL(hid),W=L.reduce((a,c)=>a+c.w,0)||1;return Math.round(L.reduce((a,c)=>a+(+sc[c.id]||0)/10*c.w,0)/W*1000)/10};
+function rank(hid){
+  const sc=SC()[hid]||{};
+  const R=Object.values(TM()).filter(t=>t.hid===hid&&t.st==='sent').map(t=>{const js=Object.entries(sc[t.id]||{}).map(([e,v])=>({e,tot:total(hid,v.s),c:v.c}));return {t,js,avg:js.length?Math.round(js.reduce((a,j)=>a+j.tot,0)/js.length*10)/10:null}});
+  R.sort((x,y)=>((y.avg??-1)-(x.avg??-1))||x.t.at-y.t.at);
+  R.forEach((r,i)=>{r.place=r.avg==null?null:(i&&R[i-1].avg===r.avg?R[i-1].place:i+1)});return R;
+}
+const orgBlock=(h,u)=>{const o=orgOf(h.id),r=u?role(h.id,u.email):'';return `<hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><a class="btn l" style="width:100%;margin-bottom:8px" href="#lb-${h.id}">🏆 Таблица лидеров</a>${r?`<a class="btn p l" style="width:100%" href="#j-${h.id}">${r==='org'?'Управление и судейство':'Интерфейс судьи'}</a>`:u&&!o?`<button class="btn" style="width:100%" data-j="claimorg" data-h="${h.id}">Я организатор (демо)</button><p class="mu">Первый, кто нажмёт, получает права организатора: критерии и судьи.</p>`:''}`};
+const fbCard=t=>{const r=rank(t.hid).find(x=>x.t.id===t.id);return `<div class="card"><h2>Итоги и отзывы жюри</h2><p>Место: <b>${r&&r.place||'—'}</b> · Баллы: <b>${r&&r.avg!=null?r.avg:'—'}</b></p>${(r?r.js:[]).filter(j=>j.c).map(j=>`<p><b>${esc(person(j.e).name)}:</b> ${esc(j.c)}</p>`).join('')}</div>`};
+function judgeHome(){
+  const u=me();if(!u){flash=['Войдите, чтобы открыть судейство.'];location.hash='#login';return}
+  const L=HK.filter(h=>role(h.id,u.email));
+  $('#app').innerHTML=`<div class="w"><section><h2>Судейство</h2><div class="grid">${L.length?L.map(h=>`<a class="card hk" href="#j-${h.id}"><span class="tag">${role(h.id,u.email)==='org'?'Организатор':'Судья'}</span><h3>${esc(h.n)}</h3><p>Проектов на оценку: ${rank(h.id).length}</p></a>`).join(''):'<div class="card mu">Вы не назначены судьёй или организатором. Откройте страницу хакатона и нажмите «Я организатор».</div>'}</div></section></div>`;
+}
+function judgePage(hid){
+  const h=HK.find(x=>x.id===hid),u=me();if(!h){location.hash='#judge';return}
+  const r=u?role(hid,u.email):'',o=orgOf(hid);
+  if(!r){$('#app').innerHTML=`<div class="w"><div class="card" style="margin:40px 0">Нет доступа: интерфейс только для организатора и судей. <a href="#h-${hid}">К хакатону</a></div></div>`;return}
+  const R=rank(hid),jg=o.judges||[];
+  const set=r==='org'?`<div class="card"><h2>Настройки оценивания</h2><p class="mu">Критерии и веса. Итог считается как взвешенное среднее оценок 0–10, приведённое к 100 баллам.</p>${critL(hid).map(c=>`<div class="win cr" data-id="${c.id}" style="margin:8px 0"><input class="cn" value="${esc(c.n)}" maxlength="40"><input class="cw" type="number" min="1" max="100" value="${c.w}" style="width:90px" title="Вес"><button class="btn g" data-j="delcrit" data-h="${hid}" data-id="${c.id}">✕</button></div>`).join('')}<div class="row"><button class="btn" data-j="addcrit" data-h="${hid}">+ Критерий</button><button class="btn p" data-j="savecrit" data-h="${hid}">Сохранить критерии</button></div><div id="cm"></div><hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><h3>Судьи</h3>${jg.map(e=>`<div class="win" style="margin:6px 0"><span style="flex:1">${esc(person(e).name)} <small class="mu">${esc(e)}</small></span><button class="btn g" data-j="deljudge" data-h="${hid}" data-e="${esc(e)}">Убрать</button></div>`).join('')||'<p class="mu">Судьи не назначены.</p>'}<div class="row"><input id="je" placeholder="Email зарегистрированного пользователя" style="flex:1;min-width:200px"><button class="btn" data-j="addjudge" data-h="${hid}">Назначить</button>${jg.includes(u.email)?'':`<button class="btn" data-j="selfjudge" data-h="${hid}">Я тоже судья</button>`}</div><div id="jm"></div></div><br>`:'';
+  $('#app').innerHTML=`<div class="w"><p style="margin:18px 0"><a href="#judge">← Судейство</a> · <a href="#lb-${hid}">Таблица лидеров</a></p><h2>${esc(h.n)} <span class="tag">${r==='org'?'Организатор':'Судья'}</span></h2>${set}<div class="card"><h2>Отправленные проекты (${R.length})</h2>${R.length?R.map(x=>{const mine=((SC()[hid]||{})[x.t.id]||{})[u.email];return `<a class="win hk" style="margin:10px 0;color:var(--tx)" href="#jp-${x.t.id}">${logoEl(x.t)}<div style="flex:1"><b>${esc(x.t.pn)}</b><br><small>${esc(x.t.name)}</small></div><span class="tag ${mine?'a':''}">${mine?'Ваша оценка: '+total(hid,mine.s):jg.includes(u.email)?'Не оценено':'Просмотр'}</span><b>${x.avg??'—'}</b></a>`}).join(''):'<p class="mu">Отправленных проектов пока нет.</p>'}</div></div>`;
+}
+function projPage(tid){
+  const t=TM()[tid],u=me();if(!t||!u){location.hash='#judge';return}
+  const hid=t.hid,r=role(hid,u.email),o=orgOf(hid);if(!r||t.st!=='sent'){location.hash='#judge';return}
+  const can=(o.judges||[]).includes(u.email),all=(SC()[hid]||{})[tid]||{},mine=all[u.email];
+  $('#app').innerHTML=`<div class="w"><p style="margin:18px 0"><a href="#j-${hid}">← К списку проектов</a></p><div class="dg"><div class="card"><div class="pr">${logoEl(t)}<div><h2 style="margin:0">${esc(t.pn)}</h2><div class="mu">Команда ${esc(t.name)}</div></div></div><p>${esc(t.ps)}</p><h3>Идея</h3><p style="white-space:pre-wrap">${esc(t.idea)}</p><p>GitHub: ${link(t.gh)}</p><p>Демо: ${link(t.dm)}</p><h3>Файлы</h3>${t.files.map((f,i)=>`<div class="win" style="margin:6px 0"><span style="flex:1">📎 ${esc(f.n)}</span><button class="btn" data-a="dl" data-t="${tid}" data-n="${i}">Скачать</button></div>`).join('')||'<p class="mu">Файлов нет.</p>'}<h3>Участники</h3>${t.m.map(m=>esc(person(m.e).name)+' ('+m.r+')').join(', ')}</div>
+<aside><div class="card"><h2>Оценка</h2>${can?`${critL(hid).map(c=>`<label>${esc(c.n)} (вес ${c.w}) — <output id="o-${c.id}">${mine?mine.s[c.id]:5}</output>/10</label><input type="range" min="0" max="10" step="0.5" id="sc-${c.id}" value="${mine?mine.s[c.id]:5}" style="padding:0">`).join('')}<label>Комментарий</label><textarea id="jc" rows="4" maxlength="800">${esc(mine?mine.c:'')}</textarea><br><br><button class="btn p" style="width:100%" data-j="savescore" data-t="${tid}">Сохранить оценку</button>`:'<p class="mu">Вы организатор, но не судья. Чтобы оценивать, назначьте себя судьёй.</p>'}</div>${r==='org'?`<br><div class="card"><h2>Все оценки</h2>${Object.entries(all).map(([e,v])=>`<p><b>${esc(person(e).name)}:</b> ${total(hid,v.s)}<br><small>${esc(v.c)}</small></p>`).join('')||'<p class="mu">Оценок пока нет.</p>'}</div>`:''}</aside></div></div>`;
+  critL(hid).forEach(c=>{const i=$('#sc-'+c.id);if(i)i.oninput=()=>$('#o-'+c.id).textContent=i.value});
+}
+function lb(hid){
+  const h=HK.find(x=>x.id===hid);if(!h){location.hash='#catalog';return}
+  const R=rank(hid),pv=(S.get('hh_prev')||{})[hid]||{},hasPv=Object.keys(pv).length,M=['🥇','🥈','🥉'];
+  const ch=r=>{if(!r.place)return'—';const p=pv[r.t.id];return p==null?(hasPv?'новая':'—'):p===r.place?'—':p>r.place?`<b style="color:var(--ok)">▲ ${p-r.place}</b>`:`<b style="color:var(--er)">▼ ${r.place-p}</b>`};
+  const win=R.filter(r=>r.place&&r.place<=3);
+  $('#app').innerHTML=`<div class="w"><p style="margin:18px 0"><a href="#h-${hid}">← ${esc(h.n)}</a></p><h2>Таблица лидеров <span class="tag ${h.pub?'a':''}">${h.pub?'Итоговые результаты':'Предварительные результаты'}</span></h2>
+<h3>${h.pub?'🏆 Победители':'Лидеры (предварительно)'}</h3><div class="grid">${win.length?win.map(r=>`<div class="card win">${logoEl(r.t)}<div><b>${M[r.place-1]} ${esc(r.t.name)}</b><br><small>${esc(r.t.pn)} · ${r.avg} баллов</small></div></div>`).join(''):'<div class="card mu">Оценок пока нет.</div>'}</div><br>
+<div class="card" style="overflow-x:auto"><table class="lbt"><tr><th>Место</th><th>Команда</th><th>Проект</th><th>Баллы</th><th>Оценки судей</th><th>Изм.</th></tr>${R.map(r=>`<tr><td><b>${r.place?(M[r.place-1]||r.place):'—'}</b></td><td><a href="#t-${r.t.id}">${esc(r.t.name)}</a></td><td>${esc(r.t.pn)}</td><td><b>${r.avg??'—'}</b></td><td>${r.js.map(j=>`<span class="tag" style="margin:2px">${esc(person(j.e).name.split(' ')[0])}: ${j.tot}</span>`).join('')||'<span class="mu">не оценено</span>'}</td><td>${ch(r)}</td></tr>`).join('')||'<tr><td colspan="6" class="mu">Пока нет отправленных проектов.</td></tr>'}</table></div>
+<p class="mu">Критерии: ${crit(hid).map(c=>esc(c[0])+' '+c[1]+'%').join(' · ')}. Таблица обновляется после сохранения оценок.</p></div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-j]');if(!b)return;const u=me();if(!u)return;const d=b.dataset,O=ORG(),hid=d.h,o=O[hid],isO=!!o&&o.org===u.email;
+  const rc=()=>[...document.querySelectorAll('.cr')].map(r=>({id:r.dataset.id,n:r.querySelector('.cn').value.trim()||'Критерий',w:Math.max(1,+r.querySelector('.cw').value||1)}));
+  const sv=()=>{S.set('hh_org',O);topbar();route(true)};
+  switch(d.j){
+  case 'claimorg':if(!o){O[hid]={org:u.email,judges:[],crit:null};sv()}break;
+  case 'addcrit':if(isO){o.crit=[...rc(),{id:'c'+Date.now().toString(36),n:'Новый критерий',w:10}];sv()}break;
+  case 'delcrit':if(isO){const L=rc().filter(c=>c.id!==d.id);if(!L.length)return alert_('Нужен минимум один критерий.');o.crit=L;sv()}break;
+  case 'savecrit':if(isO){o.crit=rc();S.set('hh_org',O);$('#cm').innerHTML=msg('Критерии сохранены. Итоги пересчитаны.','o')}break;
+  case 'addjudge':{if(!isO)break;const e2=$('#je').value.trim().toLowerCase(),x=users()[e2];if(!x||!x.verified)return $('#jm').innerHTML=msg('Пользователь с таким email не найден или не подтверждён.','e');o.judges=[...new Set([...(o.judges||[]),e2])];sv();break}
+  case 'selfjudge':if(isO){o.judges=[...new Set([...(o.judges||[]),u.email])];sv()}break;
+  case 'deljudge':if(isO){o.judges=(o.judges||[]).filter(x=>x!==d.e);sv()}break;
+  case 'savescore':{const t=TM()[d.t];if(!t)break;const h2=t.hid,oo=ORG()[h2];if(!oo||!(oo.judges||[]).includes(u.email))break;
+    const before=rank(h2),prev={};before.forEach(r=>{if(r.place)prev[r.t.id]=r.place});
+    const sc={};critL(h2).forEach(c=>sc[c.id]=+$('#sc-'+c.id).value);
+    const A=SC();A[h2]=A[h2]||{};A[h2][d.t]=A[h2][d.t]||{};const oc=(A[h2][d.t][u.email]||{}).c;A[h2][d.t][u.email]={s:sc,c:$('#jc').value.trim(),at:Date.now()};S.set('hh_sc',A);{const nc=$('#jc').value.trim();if(nc&&nc!==oc)t.m.forEach(m=>notify(m.e,'Новый комментарий жюри к проекту «'+t.pn+'»','#t-'+d.t,'com'))}
+    const P=S.get('hh_prev')||{};P[h2]=prev;S.set('hh_prev',P);alert_('Оценка сохранена: '+total(h2,sc)+' из 100. Таблица лидеров обновлена.');break}
+  }
+});
+addEventListener('storage',()=>{if(/^#(lb|j|jp)-/.test(location.hash))route(true)});
+
+
+const NT=()=>S.get('hh_nt')||{};
+const NK={reg:'Регистрация на соревнования',inv:'Приглашения в команды',sched:'Изменение расписания',dl:'Приближение дедлайна',res:'Публикация результатов',com:'Новые комментарии'};
+function notify(e,tx,l,k,id){if(!e||e.endsWith('@demo'))return;const P=((users()[e]||{}).prefs)||{};if(P[k]===false)return;const N=NT(),L=N[e]||[];if(id&&L.some(x=>x.id===id))return;L.unshift({id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),tx,l,k,at:Date.now(),r:0});N[e]=L.slice(0,100);S.set('hh_nt',N)}
+const regsOf=hid=>Object.entries(S.get('hh_reg')||{}).filter(e=>e[1].includes(hid)).map(e=>e[0]);
+function dlCheck(){const u=me();if(!u)return;((S.get('hh_reg')||{})[u.email]||[]).forEach(id=>{const h=HK.find(x=>x.id===id);if(!h||h.s!=='active')return;const t=myTeam(u.email,id);if(t&&t.st==='sent')return;const left=(new Date(h.b+'T23:59:59')-Date.now())/864e5;if(left<=3)notify(u.email,'Дедлайн «'+h.n+'» через '+Math.max(1,Math.ceil(left))+' дн. ('+fd(h.b)+')','#h-'+id,'dl','dl-'+id+'-'+h.b)})}
+function applyTheme(){const t=S.get('hh_theme');if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
+function achv(u){const A=[],mt=myTeams(u.email),reg=(S.get('hh_reg')||{})[u.email]||[];
+  if(reg.length)A.push(['🎯','Первая регистрация','Вы записались на соревнование']);
+  if(mt.some(t=>capOf(t)===u.email&&!t.solo))A.push(['👑','Капитан','Вы создали команду']);
+  if(mt.some(t=>t.m.length>1))A.push(['🤝','Командный игрок','В вашей команде несколько участников']);
+  if(mt.some(t=>t.st==='sent'))A.push(['🚀','Проект отправлен','Вы дошли до финала отправки']);
+  HK.filter(h=>h.pub).forEach(h=>{const r=rank(h.id).find(x=>x.t.m.some(m=>m.e===u.email));if(r&&r.place&&r.place<=3)A.push([['🥇','🥈','🥉'][r.place-1],r.place+' место','«'+h.n+'» · '+r.avg+' баллов'])});
+  if(HK.some(h=>role(h.id,u.email)==='judge'))A.push(['⚖️','Судья','Вы оцениваете проекты']);
+  if(HK.some(h=>role(h.id,u.email)==='org'))A.push(['🏛️','Организатор','Вы управляете хакатоном']);
+  return A}
+const invHtml=u=>{const inv=INV().filter(i=>i.to===u.email&&i.st==='p');return inv.length?inv.map(i=>{const t=TM()[i.t];if(!t)return'';const h=HK.find(x=>x.id===t.hid);return `<div class="card win" style="margin-bottom:10px;flex-wrap:wrap">${logoEl(t)}<div style="flex:1"><b>${esc(t.name)}</b><br><small>${esc(h?h.n:'')} · от ${esc(person(i.from).name)}</small></div><button class="btn p" data-a="acc" data-i="${i.id}">Принять</button><button class="btn" data-a="dec" data-i="${i.id}">Отклонить</button></div>`}).join(''):'<div class="card mu">Новых приглашений нет.</div>'};
+function dashboard(sec){
+  const u=me();if(!u){flash=['Войдите, чтобы открыть кабинет.'];location.hash='#login';return}
+  const nn=(NT()[u.email]||[]).filter(x=>!x.r).length,ni=INV().filter(i=>i.to===u.email&&i.st==='p').length,mt=myTeams(u.email),reg=(S.get('hh_reg')||{})[u.email]||[];
+  const tabs=[['profile','👤 Мой профиль'],['comps','🏁 Мои соревнования'],['teams','👥 Мои команды'],['proj','📦 Мои проекты'],['ach','🏅 Достижения'],['inv','✉️ Приглашения'+(ni?' ('+ni+')':'')],['notif','🔔 Уведомления'+(nn?' ('+nn+')':'')],['set','⚙️ Настройки']];
+  let c='';
+  if(sec==='profile')c=`<div class="card"><div class="pr">${avatar(u)}<div><h2 style="margin:0">${esc(u.name)}</h2><div class="mu">${esc(u.email)}</div></div></div><label>Навыки</label>${esc(u.skills)||'<span class="mu">не указаны</span>'}<label>О себе</label>${esc(u.bio)||'<span class="mu">не указано</span>'}<br><br><a class="btn p" href="#profile">Редактировать профиль и аватар</a></div><br><div class="stats"><div class="card stat"><b>${reg.length}</b><span>соревнований</span></div><div class="card stat"><b>${mt.length}</b><span>команд</span></div><div class="card stat"><b>${achv(u).length}</b><span>достижений</span></div></div>`;
+  else if(sec==='comps')c=reg.length?`<div class="grid">${reg.map(id=>HK.find(x=>x.id===id)).filter(Boolean).map(card).join('')}</div>`:'<div class="card mu">Вы пока не зарегистрированы. <a href="#catalog">Найти соревнование</a></div>';
+  else if(sec==='teams')c=`<div class="grid">${mt.length?mt.map(t=>{const h=HK.find(x=>x.id===t.hid);return `<a class="card hk win" href="#t-${t.id}">${logoEl(t)}<div><b>${esc(t.name)}</b><br><small>${esc(h?h.n:'')} · ${t.solo?'индивидуально':t.m.length+' чел.'}</small></div></a>`}).join(''):'<div class="card mu">Команд пока нет.</div>'}</div><p><a class="btn" href="#teams">Поиск участников</a></p>`;
+  else if(sec==='proj')c=mt.length?mt.map(t=>{const h=HK.find(x=>x.id===t.hid),r=h&&h.pub?rank(t.hid).find(x=>x.t.id===t.id):null;return `<div class="card" style="margin-bottom:12px"><h3 style="margin:0">${esc(t.pn||'Проект без названия')}</h3><p class="mu">${esc(h?h.n:'')} · команда ${esc(t.name)}</p><p><span class="tag ${t.st==='sent'?'a':''}">${t.st==='sent'?'Отправлено':'Черновик'}</span> ${r&&r.place?`<span class="tag">Место ${r.place} · ${r.avg}</span>`:''}</p><p>GitHub: ${link(t.gh)}<br>Демо: ${link(t.dm)}</p><a class="btn" href="#t-${t.id}">Открыть рабочее пространство</a></div>`}).join(''):'<div class="card mu">Проектов пока нет.</div>';
+  else if(sec==='ach'){const A=achv(u);c=`<div class="grid">${A.length?A.map(a=>`<div class="card win"><div class="av">${a[0]}</div><div><b>${a[1]}</b><br><small>${esc(a[2])}</small></div></div>`).join(''):'<div class="card mu">Достижения появятся после первых действий на платформе.</div>'}</div>`}
+  else if(sec==='inv')c=invHtml(u);
+  else if(sec==='notif'){const L=NT()[u.email]||[];c=`<div class="row" style="margin-bottom:12px"><button class="btn" data-d="readall">Прочитать все</button><button class="btn g" data-d="clear">Очистить</button></div>${L.length?L.map(x=>`<a class="card win" style="margin-bottom:8px;color:var(--tx);${x.r?'':'border-color:var(--ac)'}" href="${esc(x.l||'#dash-notif')}" data-d="rd" data-id="${x.id}"><div style="flex:1"><b>${esc(x.tx)}</b><br><small class="mu">${esc(NK[x.k]||'')} · ${new Date(x.at).toLocaleString('ru-RU')}</small></div>${x.r?'':'<span class="tag">новое</span>'}</a>`).join(''):'<div class="card mu">Уведомлений пока нет.</div>'}`}
+  else{const P=u.prefs||{};c=`<div class="card"><h3>Уведомления</h3>${Object.entries(NK).map(([k,l])=>`<label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" style="width:auto" data-pref="${k}" ${P[k]===false?'':'checked'}> ${l}</label>`).join('')}</div><br><div class="card"><h3>Тема оформления</h3><select id="th" style="width:100%"><option value="">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div><br><div class="card"><h3>Смена пароля</h3><label>Текущий пароль</label><input id="op" type="password"><label>Новый пароль (от 8 символов)</label><input id="np" type="password"><br><br><button class="btn p" data-d="pw">Изменить пароль</button><div id="pm"></div></div>`}
+  $('#app').innerHTML=`<div class="w"><div class="dsh"><nav class="side">${tabs.map(t=>`<a href="#dash-${t[0]}" class="${t[0]===sec?'on':''}">${t[1]}</a>`).join('')}<a href="#org">🏛️ Панель организатора</a>${HK.some(h=>role(h.id,u.email))?'<a href="#judge">⚖️ Судейство</a>':''}</nav><div><h2>${tabs.find(t=>t[0]===sec)?tabs.find(t=>t[0]===sec)[1].replace(/ \(\d+\)/,''):''}</h2>${c}</div></div></div>`;
+  if(sec==='set'){const t=$('#th');t.value=S.get('hh_theme')||'';t.onchange=()=>{S.set('hh_theme',t.value);applyTheme()}}
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-d]');if(!b)return;const u=me();if(!u)return;const d=b.dataset,N=NT(),L=N[u.email]||[];
+  if(d.d==='rd'){const x=L.find(y=>y.id===d.id);if(x){x.r=1;S.set('hh_nt',N)}topbar();return}
+  if(d.d==='readall'){L.forEach(x=>x.r=1);S.set('hh_nt',N);topbar();route(true)}
+  if(d.d==='clear'){N[u.email]=[];S.set('hh_nt',N);topbar();route(true)}
+  if(d.d==='pw'){const U=users(),m=$('#pm');if(U[u.email].hash!==await hash($('#op').value,u.email))return m.innerHTML=msg('Текущий пароль неверный.','e');if($('#np').value.length<8)return m.innerHTML=msg('Новый пароль слишком короткий.','e');U[u.email].hash=await hash($('#np').value,u.email);S.set('hh_users',U);m.innerHTML=msg('Пароль изменён.','o')}
+});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-pref]');if(!c)return;const U=users(),u=me();U[u.email].prefs={...(U[u.email].prefs||{}),[c.dataset.pref]:c.checked};S.set('hh_users',U)});
+
+const hackForm=h=>{const v=h||{n:'',ci:0,lv:1,a:'',b:'',o:me().name,ds:'',sl:true,pp:[5000,3000,2000]};
+  return `<label>Название</label><input id="hn" maxlength="60" value="${esc(v.n)}"><div class="two"><div><label>Категория</label><select id="hc" style="width:100%">${CATS.map((c,i)=>`<option value="${i}" ${i==v.ci?'selected':''}>${c[1]}</option>`).join('')}</select></div><div><label>Сложность</label><select id="hl" style="width:100%">${LV.map((l,i)=>`<option value="${i+1}" ${i+1==v.lv?'selected':''}>${l}</option>`).join('')}</select></div><div><label>Начало</label><input id="ha" type="date" value="${v.a}"></div><div><label>Окончание (срок отправки)</label><input id="hb" type="date" value="${v.b}"></div></div><label>Организатор (название)</label><input id="ho" maxlength="60" value="${esc(v.o)}"><label>Описание</label><textarea id="hd" rows="3" maxlength="400">${esc(v.ds)}</textarea><label>Призы: 1, 2 и 3 место ($)</label><div class="two" style="grid-template-columns:repeat(3,1fr)"><input id="p1" type="number" min="0" value="${v.pp[0]}"><input id="p2" type="number" min="0" value="${v.pp[1]}"><input id="p3" type="number" min="0" value="${v.pp[2]}"></div><label style="display:flex;gap:10px;align-items:center;font-weight:400"><input id="hs" type="checkbox" style="width:auto" ${v.sl?'checked':''}> Разрешить индивидуальное участие</label>`};
+function orgHome(){
+  const u=me();if(!u){flash=['Войдите, чтобы открыть панель организатора.'];location.hash='#login';return}
+  const L=HK.filter(h=>role(h.id,u.email)==='org');
+  $('#app').innerHTML=`<div class="w"><section><div class="row" style="justify-content:space-between;align-items:center"><h2>Панель организатора</h2><a class="btn p" href="#oe-new">+ Создать хакатон</a></div><div class="grid">${L.length?L.map(h=>`<a class="card hk" href="#o-${h.id}"><span class="tag ${h.s==='active'?'a':h.s==='done'?'d':''}">${SL[h.s]}</span>${h.pub?' <span class="tag a">Результаты опубликованы</span>':''}<h3>${esc(h.n)}</h3><p>👥 ${h.p} · команд ${h.t} · проектов ${rank(h.id).length}</p><div class="meta"><span>${h.pr}</span><span>${fs(h.a)} — ${fs(h.b)}</span></div></a>`).join(''):'<div class="card mu">У вас нет хакатонов. Создайте новый или нажмите «Я организатор» на странице существующего.</div>'}</div></section></div>`;
+}
+function orgEdit(){
+  if(!me()){flash=['Войдите, чтобы создать хакатон.'];location.hash='#login';return}
+  $('#app').innerHTML=`<div class="w"><div class="card" style="max-width:680px;margin:30px auto"><h2>Новый хакатон</h2>${hackForm(null)}<div id="m"></div><br><button class="btn p" style="width:100%" data-o="savehack" data-h="new">Создать хакатон</button></div></div>`;
+}
+function orgPage(hid){
+  const h=HK.find(x=>x.id===hid),u=me();if(!h||!u||role(hid,u.email)!=='org'){location.hash='#org';return}
+  const R=rank(hid),T=Object.values(TM()).filter(t=>t.hid===hid),regs=regsOf(hid),sc=R.filter(r=>r.avg!=null),o=orgOf(hid);
+  $('#app').innerHTML=`<div class="w"><p style="margin:18px 0"><a href="#org">← Панель организатора</a> · <a href="#h-${hid}">Страница хакатона</a></p><h2>${esc(h.n)} <span class="tag">${SL[h.s]}</span></h2>
+<div class="stats"><div class="card stat"><b>${h.p}</b><span>участников</span></div><div class="card stat"><b>${h.t}</b><span>команд</span></div><div class="card stat"><b>${R.length}</b><span>проектов отправлено</span></div><div class="card stat"><b>${sc.length}</b><span>оценено</span></div><div class="card stat"><b>${sc.length?Math.round(sc.reduce((a,r)=>a+r.avg,0)/sc.length*10)/10:'—'}</b><span>средний балл</span></div><div class="card stat"><b>${(o.judges||[]).length}</b><span>судей</span></div></div><br>
+<div class="card"><h2>Информация, сроки и призы</h2>${hackForm(h)}<div id="m"></div><br><button class="btn p" data-o="savehack" data-h="${hid}">Сохранить изменения</button><p class="mu">При изменении дат все зарегистрированные участники получат уведомление.</p></div><br>
+<div class="card"><h2>Судьи и критерии оценки</h2><p class="mu">Критерии: ${crit(hid).map(c=>esc(c[0])+' '+c[1]+'%').join(' · ')}. Судей: ${(o.judges||[]).length}.</p><a class="btn" href="#j-${hid}">Настроить критерии и судей</a></div><br>
+<div class="card"><h2>Участники (зарегистрированные аккаунты)</h2>${regs.length?regs.map(e=>{const p=person(e),t=myTeam(e,hid);return `<div class="win" style="margin:8px 0">${avatar(p)}<div style="flex:1"><a href="#u-${p.id}">${esc(p.name)}</a><br><small>${t?'команда «'+esc(t.name)+'»':'без команды'}</small></div><button class="btn g" data-o="rmreg" data-h="${hid}" data-e="${esc(e)}">Исключить</button></div>`}).join(''):'<p class="mu">Пока никто не зарегистрировался.</p>'}</div><br>
+<div class="card"><h2>Команды</h2>${T.length?T.map(t=>`<div class="win" style="margin:8px 0">${logoEl(t)}<div style="flex:1"><a href="#t-${t.id}"><b>${esc(t.name)}</b></a><br><small>${t.m.length} чел. · ${t.st==='sent'?'проект отправлен':'черновик'}</small></div><button class="btn g" data-o="delteam" data-t="${t.id}">Удалить</button></div>`).join(''):'<p class="mu">Команд пока нет.</p>'}</div><br>
+<div class="card"><h2>Результаты</h2><p>Статус: <span class="tag ${h.pub?'a':''}">${h.pub?'Опубликованы':'Не опубликованы'}</span></p><p class="mu">Публикация открывает победителей в таблице лидеров и отзывы жюри командам, а участникам приходит уведомление.</p><button class="btn p" data-o="pub" data-h="${hid}">${h.pub?'Снять с публикации':'Опубликовать результаты'}</button> <a class="btn" href="#lb-${hid}">Таблица лидеров</a></div><br>
+<div class="card"><h2>Удаление</h2><button class="btn" style="color:var(--er)" data-o="delhack" data-h="${hid}">Удалить соревнование</button></div></div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-o]');if(!b)return;const u=me();if(!u)return;const d=b.dataset,hid=d.h||(TM()[d.t]||{}).hid;
+  if(hid&&hid!=='new'&&role(hid,u.email)!=='org')return;
+  const h=HK.find(x=>x.id===hid),T=TM(),nm=h?h.n:'';
+  switch(d.o){
+  case 'savehack':{const g=i=>$('#'+i).value,n=g('hn').trim(),a=g('ha'),bb=g('hb'),pp=[+g('p1')||0,+g('p2')||0,+g('p3')||0],M=$('#m');
+    if(n.length<3)return M.innerHTML=msg('Введите название (от 3 символов).','e');if(!a||!bb||bb<a)return M.innerHTML=msg('Укажите даты: окончание не раньше начала.','e');
+    const f={n,ci:+g('hc'),lv:+g('hl'),a,b:bb,o:g('ho').trim()||u.name,ds:g('hd').trim()||'Описание скоро появится.',sl:$('#hs').checked,pp,pz:pp[0]+pp[1]+pp[2]};
+    if(hid==='new'){const id='x'+Date.now().toString(36),C=S.get('hh_custom')||[];C.push({id,...f,p:0,t:0});S.set('hh_custom',C);const O=ORG();O[id]={org:u.email,judges:[],crit:null};S.set('hh_org',O);buildHK();location.hash='#o-'+id;break}
+    const sch=h.a!==a||h.b!==bb,C=S.get('hh_custom')||[],ci=C.findIndex(x=>x.id===hid);
+    if(ci>=0){C[ci]={...C[ci],...f};S.set('hh_custom',C)}else{const O=S.get('hh_ovr')||{};O[hid]=f;S.set('hh_ovr',O)}
+    if(sch)regsOf(hid).forEach(x=>notify(x,'Расписание «'+n+'» изменено: '+fd(a)+' — '+fd(bb),'#h-'+hid,'sched'));
+    buildHK();route(true);alert_('Изменения сохранены.');break}
+  case 'rmreg':{const t=myTeam(d.e,hid);if(t&&capOf(t)===d.e&&t.m.length>1)return alert_('Это капитан команды. Сначала удалите команду.');if(!armed(b))return;
+    if(t){if(t.m.length===1)delete T[t.id];else t.m=t.m.filter(m=>m.e!==d.e);S.set('hh_teams',T)}
+    const G=S.get('hh_reg')||{};G[d.e]=(G[d.e]||[]).filter(x=>x!==hid);S.set('hh_reg',G);notify(d.e,'Вы исключены из участия в «'+nm+'»','#h-'+hid,'reg');route(true);break}
+  case 'delteam':{if(!armed(b))return;const t=T[d.t];t.m.forEach(m=>notify(m.e,'Команда «'+t.name+'» удалена организатором','#dash-teams','inv'));delete T[d.t];S.set('hh_teams',T);S.set('hh_inv',INV().filter(i=>i.t!==d.t));route(true);break}
+  case 'pub':{const P=S.get('hh_pub')||{};P[hid]=!P[hid];S.set('hh_pub',P);if(P[hid])regsOf(hid).forEach(x=>notify(x,'Результаты «'+nm+'» опубликованы','#lb-'+hid,'res'));buildHK();route(true);break}
+  case 'delhack':{if(!armed(b))return;regsOf(hid).forEach(x=>notify(x,'Соревнование «'+nm+'» отменено организатором','#catalog','sched'));
+    const C=S.get('hh_custom')||[];if(C.some(x=>x.id===hid))S.set('hh_custom',C.filter(x=>x.id!==hid));else S.set('hh_del',[...(S.get('hh_del')||[]),hid]);
+    Object.values(T).filter(t=>t.hid===hid).forEach(t=>{delete T[t.id]});S.set('hh_teams',T);
+    const G=S.get('hh_reg')||{};Object.keys(G).forEach(k=>G[k]=G[k].filter(x=>x!==hid));S.set('hh_reg',G);const O=ORG();delete O[hid];S.set('hh_org',O);buildHK();location.hash='#org';break}
+  }
+});
+
+const R={org:orgHome,judge:judgeHome,teams,catalog,home,register,verify,login,forgot,profile};
+function route(k){
+  buildHK();dlCheck();applyTheme();$('#app').classList.toggle('anim',!k);const h=location.hash.slice(1)||'home';topbar();
+  if(['login','register','forgot'].includes(h)&&me()){location.hash='#dash-comps';return}
+  (h.startsWith("h-")?detail(h.slice(2)):h.startsWith("t-")?team(h.slice(2)):h.startsWith("nt-")?newTeam(h.slice(3)):h.startsWith("u-")?profileView(h.slice(2)):h.startsWith("dash")?dashboard(h.slice(5)||"comps"):h.startsWith("oe-")?orgEdit():h.startsWith("o-")?orgPage(h.slice(2)):h.startsWith("jp-")?projPage(h.slice(3)):h.startsWith("j-")?judgePage(h.slice(2)):h.startsWith("lb-")?lb(h.slice(3)):(R[h]||home)());if(!k)scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('nav a[data-s]');if(a){e.preventDefault();const go=()=>{const t=document.getElementById(a.dataset.s);t&&t.scrollIntoView()};if(location.hash&&location.hash!=='#home'){location.hash='#home';setTimeout(go,50)}else go()}});
+document.addEventListener('click',e=>{const H=document.querySelector('header');if(e.target.closest('#bg'))H.classList.toggle('open');else H.classList.remove('open');if(e.target.closest('#tg')){const t=document.documentElement.dataset.theme,dk=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;S.set('hh_theme',dk?'light':'dark');applyTheme()}});
+addEventListener('hashchange',()=>route());route();
+</script>
+</body>
+</html>
