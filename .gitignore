@@ -1,3 +1,32 @@
+# Зависимости
 node_modules/
+
+# Окружение и секреты (шаблон .env.example хранится в репозитории)
+.env
+.env.*
+!.env.example
+
+# Данные приложения: база SQLite, загрузки, резервные копии, логи
 data/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.bak
 *.log
+errors.log
+
+# Временные файлы
+tmp/
+temp/
+*.tmp
+*.swp
+*~
+
+# Системные файлы и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
